@@ -87,6 +87,19 @@ section{padding:56px 0}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
 .about p{color:var(--muted);font-size:17px}
 .about img{width:100%;border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;background:#241a14}
+#opt{background:#241a14}
+.opt{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:start}
+.opt .kick{color:var(--hot);font-weight:600;font-size:15px;margin:0 0 12px}
+.opt h2{font-size:36px;margin-bottom:16px}
+.opt p.lead2{color:var(--muted);font-size:18px;margin:0 0 22px}
+.perks{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.perks li{display:flex;gap:12px;align-items:flex-start;color:var(--muted)}
+.perks li b{color:var(--ink);display:block}
+.perks svg{flex:none;margin-top:3px}
+.optform{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:10px}
+.optform h3{font-size:20px;margin-bottom:4px}
+.optform .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:820px){.opt{grid-template-columns:1fr}.optform .row{grid-template-columns:1fr}}
 footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .ov{position:fixed;inset:0;background:rgba(30,15,8,.45);opacity:0;pointer-events:none;transition:.2s;z-index:40}
@@ -133,7 +146,7 @@ input,textarea{font:16px Inter;padding:11px 12px;border:1px solid var(--line);bo
 <body>
 <header class="top"><div class="wrap">
   <a class="logo" href="#"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e8692c"/><path d="M14 27c0-6 6-7 6-14 3 3 6 7 6 11a6 6 0 0 1-12 3z" fill="#17110d"/></svg><span>Жадківські ковбаси<small>понад 20 років досвіду</small></span></a>
-  <nav class="main"><a href="#catalog">Каталог</a><a href="#delivery">Доставка й оплата</a><a href="#about">Про виробника</a></nav>
+  <nav class="main"><a href="#catalog">Каталог</a><a href="#delivery">Доставка й оплата</a><a href="#opt">Оптовим клієнтам</a><a href="#about">Про виробника</a></nav>
   <button class="cart-btn" onclick="openCart()" aria-label="Кошик">Кошик <b id="cnt">0</b></button>
 </div></header>
 
@@ -170,6 +183,34 @@ input,textarea{font:16px Inter;padding:11px 12px;border:1px solid var(--line);bo
     <div class="tile"><div class="n">2</div><h3>Ми зателефонуємо</h3><p>Менеджер зателефонує, уточнить вагу, суму й час. Замовлення до 14:00 доставляємо того ж дня.</p></div>
     <div class="tile"><div class="n">3</div><h3>Доставка й оплата</h3><p>По Рівному — кур'єр, 40 грн, від 500 грн безкоштовно; оплата на картку або при отриманні. В інші міста — Нова пошта, тільки за передоплатою на картку; доставку оплачує отримувач.</p></div>
   </div>
+</div></section>
+
+<section id="opt"><div class="wrap opt">
+  <div>
+    <p class="kick">Оптовим клієнтам</p>
+    <h2>Наші ковбаси — на ваших полицях</h2>
+    <p class="lead2">Запрошуємо до співпраці магазини, кафе, ресторани й усіх, хто хоче продавати справжні копченості. Для партнерів — окремі гуртові ціни.</p>
+    <ul class="perks">
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8692c" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span><b>Власне виробництво понад 20 років</b>копчення на дровах, власні рецепти, свіжі партії</span></li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8692c" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span><b>70+ позицій в асортименті</b>ковбаси, шинки, грудинка, паштети, сиров'ялені делікатеси й продукція для гриля</span></li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8692c" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span><b>Гуртові ціни під ваш обсяг</b>умови й прайс узгоджуємо індивідуально</span></li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#e8692c" stroke-width="2.5" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span><b>Доставка по Рівному й по всій Україні</b>Новою поштою або домовимося про інший зручний спосіб</span></li>
+    </ul>
+  </div>
+  <form class="optform" id="optf" onsubmit="sendOpt(event)" novalidate>
+    <h3>Залиште заявку — ми зателефонуємо</h3>
+    <div class="row">
+      <label>Ваше ім'я<input name="name" autocomplete="name"></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+380"></label>
+    </div>
+    <div class="row">
+      <label>Магазин або заклад<input name="shop" autocomplete="organization" placeholder="Назва"></label>
+      <label>Місто<input name="city" autocomplete="address-level2"></label>
+    </div>
+    <label>Що вас цікавить і приблизний обсяг<textarea name="need" rows="3" placeholder="Напр.: копчені ковбаси й шинки, близько 30 кг на тиждень"></textarea></label>
+    <button class="send" id="optBtn">Стати партнером</button>
+    <div class="err" id="optErr"></div>
+  </form>
 </div></section>
 
 <section id="about"><div class="wrap about">
@@ -319,6 +360,17 @@ async function send(e){
     cart = {}; save(); renderGrid(); renderCart();
     document.getElementById("db").innerHTML = `<div class="okmsg"><b>Замовлення отримали!</b><br>Менеджер зателефонує, щоб узгодити вагу, суму й час доставки.</div>`;
   }catch(x){ b.disabled = false; b.textContent = "Надіслати замовлення"; err.textContent = "Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз — кошик збережено."; }
+}
+async function sendOpt(e){
+  e.preventDefault(); const f = e.target, b = document.getElementById("optBtn"), err = document.getElementById("optErr"), v = n => f.elements[n].value.trim();
+  if(!v("name")) return err.textContent = "Вкажіть ім'я.";
+  if(v("phone").replace(/\D/g,"").length < 10) return err.textContent = "Вкажіть номер телефону повністю.";
+  err.textContent = ""; b.disabled = true; b.textContent = "Надсилаємо…";
+  const body = new URLSearchParams({ name: v("name"), phone: v("phone"), delivery: "ОПТ · " + (v("city") || "місто не вказано"), total: "—",
+    items: "🤝 ЗАЯВКА ОПТОВОГО КЛІЄНТА; Заклад: " + (v("shop") || "—") + "; Цікавить: " + (v("need") || "—"), comment: "Гуртова співпраця" });
+  try{ await fetch(ORDER_URL, {method:"POST", mode:"no-cors", body});
+    f.innerHTML = `<div class="okmsg"><b>Дякуємо за заявку!</b><br>Ми зателефонуємо найближчим часом, щоб обговорити асортимент і гуртові ціни.</div>`;
+  }catch(x){ b.disabled = false; b.textContent = "Стати партнером"; err.textContent = "Не вдалося надіслати. Перевірте інтернет і спробуйте ще раз."; }
 }
 function openCart(){ document.getElementById("ov").classList.add("on"); const d = document.getElementById("drawer"); d.classList.add("on"); d.setAttribute("aria-hidden","false"); }
 function closeCart(){ document.getElementById("ov").classList.remove("on"); const d = document.getElementById("drawer"); d.classList.remove("on"); d.setAttribute("aria-hidden","true"); }
