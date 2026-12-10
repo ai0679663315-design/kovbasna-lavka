@@ -149,7 +149,7 @@ input,textarea{font:16px Inter;padding:11px 12px;border:1px solid var(--line);bo
 
 <div class="wrap"><div class="cond">
   <div><b>До 14:00</b>замовлення по Рівному — доставка сьогодні, пізніше — завтра</div>
-  <div><b>Рівне й уся Україна</b>по Рівному — кур'єр 40 грн (від 500 грн безкоштовно), в інші міста — Нова пошта</div>
+  <div><b>Рівне й уся Україна</b>по Рівному — кур'єр 40 грн (від 500 грн безкоштовно), в інші міста — Нова пошта за передоплатою</div>
   <div><b>Оплата</b>на картку або готівкою при отриманні</div>
   <div><b>Ціна за кг</b>точна сума — після зважування</div>
 </div></div>
@@ -168,7 +168,7 @@ input,textarea{font:16px Inter;padding:11px 12px;border:1px solid var(--line);bo
   <div class="info">
     <div class="tile"><div class="n">1</div><h3>Оберіть смаколики</h3><p>Додайте їх у кошик, вкажіть телефон і оберіть доставку: кур'єром по Рівному або Новою поштою.</p></div>
     <div class="tile"><div class="n">2</div><h3>Ми зателефонуємо</h3><p>Менеджер зателефонує, уточнить вагу, суму й час. Замовлення до 14:00 доставляємо того ж дня.</p></div>
-    <div class="tile"><div class="n">3</div><h3>Доставка й оплата</h3><p>По Рівному — кур'єр, 40 грн, від 500 грн безкоштовно. В інші міста — Нова пошта, доставку оплачує отримувач за тарифами перевізника. Оплата на картку або при отриманні.</p></div>
+    <div class="tile"><div class="n">3</div><h3>Доставка й оплата</h3><p>По Рівному — кур'єр, 40 грн, від 500 грн безкоштовно; оплата на картку або при отриманні. В інші міста — Нова пошта, тільки за передоплатою на картку; доставку оплачує отримувач.</p></div>
   </div>
 </div></section>
 
@@ -283,9 +283,9 @@ function renderCart(){
    `<div class="tot"><span>Орієнтовно</span><span>${sum} грн</span></div>
     <div class="dm" role="radiogroup" aria-label="Спосіб доставки">
       <button type="button" role="radio" aria-checked="${dmode==="rivne"}" class="${dmode==="rivne"?"on":""}" onclick="setMode('rivne')"><b>Кур'єр по Рівному</b><span>сьогодні, якщо до 14:00</span></button>
-      <button type="button" role="radio" aria-checked="${dmode==="np"}" class="${dmode==="np"?"on":""}" onclick="setMode('np')"><b>Нова пошта</b><span>в інші міста України</span></button>
+      <button type="button" role="radio" aria-checked="${dmode==="np"}" class="${dmode==="np"?"on":""}" onclick="setMode('np')"><b>Нова пошта</b><span>в інші міста, передоплата</span></button>
     </div>
-    <div class="deliv">${dmode==="np" ? "Доставку Новою поштою оплачує отримувач за тарифами перевізника. Відправляємо після підтвердження замовлення" : delivery ? `Доставка по Рівному — ${DELIVERY_PRICE} грн (безкоштовно від ${FREE_DELIVERY_FROM} грн — додайте ще на ${FREE_DELIVERY_FROM-sum} грн)` : "Доставка по Рівному — безкоштовно"}. Точна сума — після зважування.</div>
+    <div class="deliv">${dmode==="np" ? "Новою поштою — тільки за повною передоплатою на картку: менеджер підтвердить вагу й суму та надішле реквізити, після оплати відправляємо. Доставку оплачує отримувач за тарифами перевізника" : delivery ? `Доставка по Рівному — ${DELIVERY_PRICE} грн (безкоштовно від ${FREE_DELIVERY_FROM} грн — додайте ще на ${FREE_DELIVERY_FROM-sum} грн)` : "Доставка по Рівному — безкоштовно"}. Точна сума — після зважування.</div>
     <form id="f" onsubmit="send(event)" novalidate>
       <label>Ім'я<input id="f-name" name="name" autocomplete="name"></label>
       <label>Телефон<input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+380"></label>
