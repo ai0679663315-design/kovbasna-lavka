@@ -104,6 +104,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .line .r{white-space:nowrap;font-weight:600}
 .tot{display:flex;justify-content:space-between;font-weight:600;font-size:18px;padding:14px 0 2px}
 .deliv{font-size:14px;color:var(--muted)}
+.dm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 8px}
+.dm button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;min-height:56px;font:inherit}
+.dm button b{display:block;font-size:15px}.dm button span{font-size:12.5px;color:var(--muted)}
+.dm button.on{border-color:var(--brand);background:#3a2a1f}
 form{display:grid;gap:10px;margin-top:14px}
 label{font-size:13px;color:var(--muted);display:grid;gap:4px}
 input,textarea{font:16px Inter;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fffaf3;color:#17110d;width:100%;min-width:0}
@@ -138,14 +142,14 @@ input,textarea{font:16px Inter;padding:11px 12px;border:1px solid var(--line);bo
     <h1>Справжній дим, домашній смак</h1>
     <p class="lead">70 видів ковбас, шинок, грудинки, паштетів і сиров'ялених делікатесів просто з коптильні. Замовте до 14:00 і отримайте сьогодні.</p>
     <a class="cta" href="#catalog">Обрати смаколики</a>
-    <div class="stats"><div><b>70+</b><span>видів продукції</span></div><div><b>20 р.</b><span>досвіду виробника</span></div><div><b>0 грн</b><span>доставка від 500 грн</span></div></div>
+    <div class="stats"><div><b>70+</b><span>видів продукції</span></div><div><b>20 р.</b><span>досвіду виробника</span></div><div><b>0 грн</b><span>доставка по Рівному від 500 грн</span></div></div>
   </div>
   <div class="collage" id="collage" aria-hidden="true"></div>
 </div></section>
 
 <div class="wrap"><div class="cond">
-  <div><b>До 14:00</b>замовлення — доставка сьогодні, пізніше — завтра</div>
-  <div><b>40 грн</b>доставка по місту, від 500 грн — безкоштовно</div>
+  <div><b>До 14:00</b>замовлення по Рівному — доставка сьогодні, пізніше — завтра</div>
+  <div><b>Рівне й уся Україна</b>по Рівному — кур'єр 40 грн (від 500 грн безкоштовно), в інші міста — Нова пошта</div>
   <div><b>Оплата</b>на картку або готівкою при отриманні</div>
   <div><b>Ціна за кг</b>точна сума — після зважування</div>
 </div></div>
@@ -162,9 +166,9 @@ input,textarea{font:16px Inter;padding:11px 12px;border:1px solid var(--line);bo
 <section id="delivery"><div class="wrap">
   <div class="sec-head"><h2>Як замовити</h2></div>
   <div class="info">
-    <div class="tile"><div class="n">1</div><h3>Оберіть смаколики</h3><p>Додайте їх у кошик і вкажіть телефон, адресу та зручний час доставки.</p></div>
+    <div class="tile"><div class="n">1</div><h3>Оберіть смаколики</h3><p>Додайте їх у кошик, вкажіть телефон і оберіть доставку: кур'єром по Рівному або Новою поштою.</p></div>
     <div class="tile"><div class="n">2</div><h3>Ми зателефонуємо</h3><p>Менеджер зателефонує, уточнить вагу, суму й час. Замовлення до 14:00 доставляємо того ж дня.</p></div>
-    <div class="tile"><div class="n">3</div><h3>Доставка й оплата</h3><p>Доставка по місту — 40 грн, від 500 грн — безкоштовно. Оплата на картку або готівкою при отриманні.</p></div>
+    <div class="tile"><div class="n">3</div><h3>Доставка й оплата</h3><p>По Рівному — кур'єр, 40 грн, від 500 грн безкоштовно. В інші міста — Нова пошта, доставку оплачує отримувач за тарифами перевізника. Оплата на картку або при отриманні.</p></div>
   </div>
 </div></section>
 
@@ -194,7 +198,9 @@ input,textarea{font:16px Inter;padding:11px 12px;border:1px solid var(--line);bo
 <script>
 // ---------------- налаштування ----------------
 const MARKUP = 0;                     // націнка магазину: 0 = ціни виробника, 0.1 = +10%
-const FREE_DELIVERY_FROM = 500, DELIVERY_PRICE = 40;
+const FREE_DELIVERY_FROM = 500, DELIVERY_PRICE = 40; // кур'єр по Рівному
+let dmode = "rivne"; try { dmode = localStorage.getItem("lavka-dmode") || "rivne"; } catch(e) {}
+function setMode(m){ dmode = m; try { localStorage.setItem("lavka-dmode", m); } catch(e) {} renderCart(); }
 const ORDER_URL = "https://claude-gpt-bot.ai0679663315.workers.dev/order"; // замовлення йдуть у Telegram через бота
 const CAT_ORDER = ["Ковбаси варені","Напівкопчені в череві","Напівкопчені в батонах","Делікатеси, копчені на дровах","Варено-запечені","Паштети","Сиров'ялені","Для гриля"];
 // ------------------------------------------------
@@ -259,7 +265,7 @@ function totals(){
   let sum = 0; const lines = [];
   for(const [id,q] of Object.entries(cart)){ const p = P.find(x => x.id===id); if(!p) continue;
     const unit = perPiece(p) ?? Math.round(0.5*price(p)); const est = q*unit; sum += est; lines.push({p,q,est}); }
-  return {sum, lines, delivery: !sum || sum>=FREE_DELIVERY_FROM ? 0 : DELIVERY_PRICE};
+  return {sum, lines, delivery: dmode!=="rivne" || !sum || sum>=FREE_DELIVERY_FROM ? 0 : DELIVERY_PRICE};
 }
 function renderCart(){
   const n = Object.values(cart).reduce((a,b) => a+b, 0);
@@ -269,18 +275,24 @@ function renderCart(){
   document.getElementById("barTxt").textContent = `Кошик · ${n} шт. · ≈ ${sum} грн`;
   const db = document.getElementById("db");
   const keep = id => (document.getElementById(id)||{}).value || "";
-  const saved = {name:keep("f-name"), phone:keep("f-phone"), addr:keep("f-addr"), time:keep("f-time"), comment:keep("f-comment")};
+  const saved = {name:keep("f-name"), phone:keep("f-phone"), addr:keep("f-addr"), time:keep("f-time"), city:keep("f-city"), np:keep("f-np"), comment:keep("f-comment")};
   if(!lines.length){ db.innerHTML = `<p class="empty">Кошик порожній. Оберіть щось смачне в каталозі.</p>`; return; }
   db.innerHTML = lines.map(l => `<div class="line">${l.p.photo ? imgTag(l.p) : `<span class="noimg"></span>`}
       <div>${esc(l.p.name)}<div class="mini"><button onclick="chg('${l.p.id}',-1)" aria-label="Менше">−</button>${l.q} шт.<button onclick="chg('${l.p.id}',1)" aria-label="Більше">+</button></div></div>
       <span class="r">≈ ${l.est} грн</span></div>`).join("") +
    `<div class="tot"><span>Орієнтовно</span><span>${sum} грн</span></div>
-    <div class="deliv">${delivery ? `Доставка по місту — ${DELIVERY_PRICE} грн (безкоштовно від ${FREE_DELIVERY_FROM} грн — додайте ще на ${FREE_DELIVERY_FROM-sum} грн)` : "Доставка по місту — безкоштовно"}. Точна сума — після зважування.</div>
+    <div class="dm" role="radiogroup" aria-label="Спосіб доставки">
+      <button type="button" role="radio" aria-checked="${dmode==="rivne"}" class="${dmode==="rivne"?"on":""}" onclick="setMode('rivne')"><b>Кур'єр по Рівному</b><span>сьогодні, якщо до 14:00</span></button>
+      <button type="button" role="radio" aria-checked="${dmode==="np"}" class="${dmode==="np"?"on":""}" onclick="setMode('np')"><b>Нова пошта</b><span>в інші міста України</span></button>
+    </div>
+    <div class="deliv">${dmode==="np" ? "Доставку Новою поштою оплачує отримувач за тарифами перевізника. Відправляємо після підтвердження замовлення" : delivery ? `Доставка по Рівному — ${DELIVERY_PRICE} грн (безкоштовно від ${FREE_DELIVERY_FROM} грн — додайте ще на ${FREE_DELIVERY_FROM-sum} грн)` : "Доставка по Рівному — безкоштовно"}. Точна сума — після зважування.</div>
     <form id="f" onsubmit="send(event)" novalidate>
       <label>Ім'я<input id="f-name" name="name" autocomplete="name"></label>
       <label>Телефон<input id="f-phone" name="phone" type="tel" autocomplete="tel" placeholder="+380"></label>
-      <label>Адреса доставки<input id="f-addr" name="addr" autocomplete="street-address" placeholder="Місто, вулиця, будинок, квартира"></label>
-      <label>Зручний час доставки<input id="f-time" name="time" placeholder="Напр.: сьогодні після 17:00"></label>
+      ${dmode==="np" ? `<label>Місто<input id="f-city" name="city" autocomplete="address-level2" placeholder="Напр.: Київ"></label>
+      <label>Відділення або поштомат Нової пошти<input id="f-np" name="np" placeholder="Напр.: відділення №12"></label>`
+      : `<label>Адреса в Рівному<input id="f-addr" name="addr" autocomplete="street-address" placeholder="Вулиця, будинок, квартира"></label>
+      <label>Зручний час доставки<input id="f-time" name="time" placeholder="Напр.: сьогодні після 17:00"></label>`}
       <label>Коментар<textarea id="f-comment" name="comment" rows="2" placeholder="Необов'язково"></textarea></label>
       <button class="send" id="sendBtn">Надіслати замовлення</button><div class="err" id="err"></div>
     </form>`;
@@ -290,12 +302,15 @@ async function send(e){
   e.preventDefault(); const f = e.target, b = document.getElementById("sendBtn"), err = document.getElementById("err");
   if(!f.name.value.trim()) return err.textContent = "Вкажіть ім'я.";
   if(f.phone.value.replace(/\D/g,"").length < 10) return err.textContent = "Вкажіть номер телефону повністю.";
-  if(!f.addr.value.trim()) return err.textContent = "Вкажіть адресу доставки.";
+  const np = dmode==="np", v = n => (f.elements[n] ? f.elements[n].value.trim() : "");
+  if(np && !v("city")) return err.textContent = "Вкажіть місто.";
+  if(np && !v("np")) return err.textContent = "Вкажіть відділення або поштомат Нової пошти.";
+  if(!np && !v("addr")) return err.textContent = "Вкажіть адресу в Рівному.";
   err.textContent = ""; b.disabled = true; b.textContent = "Надсилаємо…";
   const {sum, lines, delivery} = totals();
   const body = new URLSearchParams({
     name: f.name.value.trim(), phone: f.phone.value.trim(),
-    delivery: f.addr.value.trim() + (f.time.value.trim() ? " · час: " + f.time.value.trim() : ""),
+    delivery: np ? `Нова пошта: ${v("city")}, ${v("np")}` : `Кур'єр по Рівному: ${v("addr")}` + (v("time") ? " · час: " + v("time") : ""),
     comment: f.comment.value.trim(), total: String(sum + delivery),
     items: lines.map(l => `${l.p.name} × ${l.q} шт. (≈${l.est} грн)`).join("; ") + (delivery ? `; доставка ${delivery} грн` : "")
   });
