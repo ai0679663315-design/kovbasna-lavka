@@ -7,76 +7,86 @@
 <meta name="description" content="Понад 70 видів ковбас, шинок, грудинки, паштетів і сиров'ялених делікатесів від виробника «Жадківські ковбаси». Замовлення онлайн, доставка в день замовлення.">
 <meta property="og:title" content="Ковбасна лавка — домашні ковбаси й копченості">
 <meta property="og:description" content="Продукція «Жадківські ковбаси»: копчення на дровах, понад 20 років досвіду виробника.">
-<meta name="theme-color" content="#8b2e1f">
+<meta name="theme-color" content="#17110d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f1e8;--card:#fffdf9;--ink:#2b1d16;--muted:#7a6457;--brand:#8b2e1f;--brand-d:#6d2216;--line:#e8dccb;--ok:#3d7a3a;--r:16px}
+:root{--bg:#17110d;--card:#241a14;--ink:#f3eadd;--muted:#c8b8a6;--brand:#e8692c;--brand-d:#c9531c;--line:#33271f;--ok:#3d7a3a;--r:20px;--hot:#ffb27d}
+#catalog{--bg:#f3eadd;--card:#fffaf3;--ink:#17110d;--muted:#6b5646;--line:#e6d7c3;--hot:#a8431a;background:var(--bg);color:var(--ink)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{margin:0;overflow-x:hidden;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.2;margin:0}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.15;margin:0}
+h3{font-family:Inter,system-ui,sans-serif;font-weight:700}
 a{color:inherit}button{font-family:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header.top{position:sticky;top:0;z-index:20;background:rgba(247,241,232,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:20;background:rgba(23,17,13,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:20px;height:68px}
-.logo{font-family:Lora,serif;font-weight:700;font-size:21px;text-decoration:none;line-height:1.1}
+.logo{font-family:Unbounded,sans-serif;font-weight:700;font-size:18px;text-decoration:none;line-height:1.1;display:flex;align-items:center;gap:12px}
+.logo svg{flex:none}
 .logo small{display:block;font-family:Inter;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:3px}
 nav.main{display:flex;gap:22px;margin-left:auto}
 nav.main a{text-decoration:none;color:var(--muted);font-size:15px;font-weight:500}
 nav.main a:hover{color:var(--ink)}
-.cart-btn{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.cart-btn{border:0;background:var(--brand);color:#17110d;min-height:44px;border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:8px}
 .cart-btn:hover{background:var(--brand-d)}
-.cart-btn b{background:#fff;color:var(--brand);border-radius:999px;min-width:24px;padding:1px 7px;font-size:13px}
-.hero{padding:40px 0 28px}
+.cart-btn b{background:#17110d;color:#f3eadd;border-radius:999px;min-width:24px;padding:1px 7px;font-size:13px}
+.hero{padding:56px 0 44px}
+.kicker{margin:0 0 16px;color:var(--hot);font-weight:600;font-size:15px}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:34px}
+.stats b{display:block;font-family:Unbounded,sans-serif;font-size:28px;color:var(--hot)}
+.stats span{color:var(--muted);font-size:14px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center}
-.hero h1{font-size:clamp(30px,4.2vw,50px);letter-spacing:-.01em}
+.hero h1{font-size:clamp(34px,4.6vw,58px);font-weight:800;line-height:1.04;letter-spacing:-.01em}
 .hero p.lead{font-size:18px;color:var(--muted);margin:16px 0 22px;max-width:540px}
-.cta{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;padding:14px 26px;border-radius:12px;font-weight:600;font-size:16px}
+.cta{display:inline-block;background:var(--brand);color:#17110d;text-decoration:none;padding:16px 28px;border-radius:14px;font-weight:700;font-size:17px}
 .cta:hover{background:var(--brand-d)}
 .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .fact{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:14px}
 .collage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px;height:420px;overflow:hidden;min-width:0}
-.collage img{width:100%;height:100%;min-height:0;min-width:0;object-fit:cover;border-radius:14px;background:#efe5d6;display:block}
+.collage img{width:100%;height:100%;min-height:0;min-width:0;object-fit:cover;border-radius:20px;background:#241a14;display:block}
 .collage img:first-child{grid-row:span 2;grid-column:span 2}
 .cond{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .cond div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--muted)}
 .cond b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
-section{padding:44px 0}
+section{padding:56px 0}
+#catalog{padding:64px 0 72px;margin-top:44px}
 .sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:16px;flex-wrap:wrap}
-.sec-head h2{font-size:34px}
+.sec-head h2{font-size:36px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.search input{font:15px Inter;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;width:280px;max-width:100%;color:var(--ink)}
+.search input{font:16px Inter;min-height:46px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;width:280px;max-width:100%;color:var(--ink)}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 14px;scrollbar-width:none;position:sticky;top:68px;z-index:10;background:var(--bg)}
 .chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:500;font-size:14px;cursor:pointer;color:var(--ink);white-space:nowrap}
+.chips button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;min-height:44px;font-weight:500;font-size:14px;cursor:pointer;color:var(--ink);white-space:nowrap}
 .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s}
 .card:hover{box-shadow:0 12px 30px -18px rgba(70,30,10,.45)}
-.ph{aspect-ratio:1/1;background:#efe5d6;display:flex;align-items:center;justify-content:center;color:#a58d78;font-size:13px;overflow:hidden}
+.ph{aspect-ratio:1/1;background:#e9dccb;display:flex;align-items:center;justify-content:center;color:#a58d78;font-size:13px;overflow:hidden}
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .body{padding:14px 14px 16px;display:flex;flex-direction:column;gap:4px;flex:1}
 .card h3{font-size:17px}
 .w{color:var(--muted);font-size:13.5px}
-.price{font-size:21px;font-weight:600;margin-top:auto;padding-top:6px}
+.price{font-family:Unbounded,sans-serif;font-size:20px;font-weight:700;margin-top:auto;padding-top:6px}
 .price small{font-size:13px;color:var(--muted);font-weight:500}
-.pp{font-size:14px;color:var(--brand);font-weight:600}
-.add{margin-top:10px;border:0;background:var(--ink);color:#fff;border-radius:10px;padding:11px;font-weight:600;font-size:14px;cursor:pointer}
-.add:hover{background:var(--brand)}
+.pp{font-size:14px;color:var(--hot);font-weight:600}
+.add{margin-top:10px;border:0;background:var(--ink);color:#f3eadd;border-radius:12px;padding:11px;min-height:46px;font-weight:600;font-size:14px;cursor:pointer}
+.add:hover{background:var(--hot)}
 .qty{display:flex;align-items:center;gap:10px;margin-top:10px}
 .qty button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:19px;cursor:pointer;color:var(--ink)}
 .qty b{min-width:24px;text-align:center;font-size:16px}
-.cat-title{grid-column:1/-1;font-family:Lora,serif;font-size:24px;margin:18px 0 0}
+.cat-title{grid-column:1/-1;font-family:Unbounded,sans-serif;font-size:24px;margin:18px 0 0}
 .empty-s{grid-column:1/-1;color:var(--muted);padding:30px 0;text-align:center}
 .note{font-size:14px;color:var(--muted);margin-top:16px}
 .info{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
-.tile h3{font-size:19px;margin-bottom:8px}
+.tile h3{font-size:20px;margin-bottom:8px}
+.tile .n{font-family:Unbounded,sans-serif;font-size:42px;font-weight:800;color:var(--brand);line-height:1;margin-bottom:10px}
+.tg{display:inline-flex;align-items:center;gap:10px;background:#f3eadd;color:#17110d;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:14px;margin-top:8px}
 .tile p{margin:0;color:var(--muted)}
 .about{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
 .about p{color:var(--muted);font-size:17px}
-.about img{width:100%;border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;background:#efe5d6}
+.about img{width:100%;border-radius:var(--r);aspect-ratio:4/3;object-fit:cover;background:#241a14}
 footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .ov{position:fixed;inset:0;background:rgba(30,15,8,.45);opacity:0;pointer-events:none;transition:.2s;z-index:40}
@@ -88,7 +98,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .x{border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:var(--muted)}
 .db{padding:14px 20px 24px;overflow:auto;flex:1}
 .line{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
-.line img,.line .noimg{width:48px;height:48px;border-radius:8px;object-fit:cover;background:#efe5d6;display:block}
+.line img,.line .noimg{width:48px;height:48px;border-radius:8px;object-fit:cover;background:#241a14;display:block}
 .line .mini{display:flex;align-items:center;gap:6px;margin-top:4px}
 .line .mini button{width:28px;height:28px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
 .line .r{white-space:nowrap;font-weight:600}
@@ -96,13 +106,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .deliv{font-size:14px;color:var(--muted)}
 form{display:grid;gap:10px;margin-top:14px}
 label{font-size:13px;color:var(--muted);display:grid;gap:4px}
-input,textarea{font:15px Inter;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%;min-width:0}
-.send{border:0;background:var(--brand);color:#fff;border-radius:12px;padding:14px;font-weight:600;font-size:16px;cursor:pointer}
+input,textarea{font:16px Inter;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fffaf3;color:#17110d;width:100%;min-width:0}
+.send{border:0;background:var(--brand);color:#17110d;border-radius:12px;padding:14px;font-weight:600;font-size:16px;cursor:pointer}
 .send:disabled{opacity:.6;cursor:wait}
 .empty{color:var(--muted);padding:24px 0}
 .okmsg{background:#e8f2e6;border:1px solid #bfd9ba;color:var(--ok);border-radius:12px;padding:16px;margin-top:10px}
-.err{color:#a3271b;font-size:14px;min-height:1em}
-.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;justify-content:space-between;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:14px 18px;font-weight:600;cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+.err{color:#ff8a7a;font-size:14px;min-height:1em}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;justify-content:space-between;align-items:center;background:var(--brand);color:#17110d;border-radius:14px;padding:14px 18px;font-weight:600;cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
 .toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--ok);color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:.2s;z-index:35;pointer-events:none}
 .toast.on{opacity:1}
 @media (max-width:1100px){.grid{grid-template-columns:repeat(3,1fr)}.cond{grid-template-columns:repeat(2,1fr)}}
@@ -118,17 +128,18 @@ input,textarea{font:15px Inter;padding:11px 12px;border:1px solid var(--line);bo
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="logo" href="#">Ковбасна лавка<small>продукція «Жадківські ковбаси»</small></a>
+  <a class="logo" href="#"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#e8692c"/><path d="M14 27c0-6 6-7 6-14 3 3 6 7 6 11a6 6 0 0 1-12 3z" fill="#17110d"/></svg><span>Жадківські ковбаси<small>коптильня на дровах</small></span></a>
   <nav class="main"><a href="#catalog">Каталог</a><a href="#delivery">Доставка й оплата</a><a href="#about">Про виробника</a></nav>
   <button class="cart-btn" onclick="openCart()" aria-label="Кошик">Кошик <b id="cnt">0</b></button>
 </div></header>
 
 <section class="hero"><div class="wrap">
   <div>
-    <h1>Домашні ковбаси та копченості до вашого столу</h1>
-    <p class="lead">Понад 70 видів ковбас, шинок, грудинки, паштетів і сиров'ялених делікатесів від виробника «Жадківські ковбаси». Копчення на дровах, понад 20 років досвіду виробника.</p>
+    <p class="kicker">Понад 20 років коптимо на дровах</p>
+    <h1>Справжній дим, домашній смак</h1>
+    <p class="lead">70 видів ковбас, шинок, грудинки, паштетів і сиров'ялених делікатесів просто з коптильні. Замовте до 14:00 і отримайте сьогодні.</p>
     <a class="cta" href="#catalog">Обрати смаколики</a>
-    <div class="facts"><span class="fact">Замовлення до 14:00 — доставка в той самий день</span><span class="fact">Безкоштовна доставка від 500 грн</span></div>
+    <div class="stats"><div><b>70+</b><span>видів продукції</span></div><div><b>20 р.</b><span>досвіду виробника</span></div><div><b>0 грн</b><span>доставка від 500 грн</span></div></div>
   </div>
   <div class="collage" id="collage" aria-hidden="true"></div>
 </div></section>
@@ -152,22 +163,23 @@ input,textarea{font:15px Inter;padding:11px 12px;border:1px solid var(--line);bo
 <section id="delivery"><div class="wrap">
   <div class="sec-head"><h2>Як замовити</h2></div>
   <div class="info">
-    <div class="tile"><h3>1. Оберіть товари</h3><p>Додайте їх у кошик і вкажіть телефон, адресу та зручний час доставки.</p></div>
-    <div class="tile"><h3>2. Підтвердження</h3><p>Менеджер зателефонує, уточнить вагу, суму й час. Замовлення до 14:00 доставляємо того ж дня.</p></div>
-    <div class="tile"><h3>3. Доставка й оплата</h3><p>Доставка по місту — 40 грн, від 500 грн — безкоштовно. Оплата на картку або готівкою при отриманні.</p></div>
+    <div class="tile"><div class="n">1</div><h3>Оберіть смаколики</h3><p>Додайте їх у кошик і вкажіть телефон, адресу та зручний час доставки.</p></div>
+    <div class="tile"><div class="n">2</div><h3>Ми зателефонуємо</h3><p>Менеджер зателефонує, уточнить вагу, суму й час. Замовлення до 14:00 доставляємо того ж дня.</p></div>
+    <div class="tile"><div class="n">3</div><h3>Доставка й оплата</h3><p>Доставка по місту — 40 грн, від 500 грн — безкоштовно. Оплата на картку або готівкою при отриманні.</p></div>
   </div>
 </div></section>
 
 <section id="about"><div class="wrap about">
   <div>
-    <h2 style="font-size:32px;margin-bottom:12px">Про виробника</h2>
-    <p>Усю продукцію виготовляє «Жадківські ковбаси» — виробник м'ясної продукції, що працює понад 20 років. Копчення на дровах, власні рецепти, свіжі партії.</p>
-    <p>«Ковбасна лавка» — інтернет-магазин продукції цього виробника.</p>
+    <h2 style="font-size:36px;margin-bottom:14px">Коптильня, а не конвеєр</h2>
+    <p>«Жадківські ковбаси» понад 20 років роблять м'ясні делікатеси за власними рецептами. Коптимо на справжніх дровах, працюємо малими свіжими партіями.</p>
+    <p>Новинки й акції першими з'являються в Telegram-каналі.</p>
+    <a class="tg" href="https://t.me/Zhadkivski" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m21 4-18 7 6 2 2 6 3-4 5 4z"/><path d="m9 13 9-6"/></svg>@Zhadkivski у Telegram</a>
   </div>
   <img id="aboutImg" alt="Продукція «Жадківські ковбаси»" loading="lazy">
 </div></section>
 
-<footer><div class="wrap"><span>© <span id="yr"></span> Ковбасна лавка · Продукція «Жадківські ковбаси»</span><span>Замовлення приймаємо щодня</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr"></span> Жадківські ковбаси · інтернет-магазин «Ковбасна лавка»</span><span>Замовлення приймаємо щодня</span></div></footer>
 
 <div class="bar" id="bar" onclick="openCart()"><span id="barTxt"></span><span>Оформити →</span></div>
 <div class="toast" id="toast" role="status">Додано в кошик</div>
@@ -184,7 +196,7 @@ input,textarea{font:15px Inter;padding:11px 12px;border:1px solid var(--line);bo
 // ---------------- налаштування ----------------
 const MARKUP = 0;                     // націнка магазину: 0 = ціни виробника, 0.1 = +10%
 const FREE_DELIVERY_FROM = 500, DELIVERY_PRICE = 40;
-const ORDER_URL = "https://hook.eu1.make.com/jx5o4ilw2q73fgrqnhqwujhon518w7jg";
+const ORDER_URL = "https://claude-gpt-bot.ai0679663315.workers.dev/order"; // замовлення йдуть у Telegram через бота
 const CAT_ORDER = ["Ковбаси варені","Напівкопчені в череві","Напівкопчені в батонах","Копчені делікатеси","Варено-запечені","Паштети","Сиров'ялені","Для гриля"];
 // ------------------------------------------------
 const P = window.PRODUCTS;
